@@ -102,8 +102,9 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
         if (sub.isEmpty()) {
             txt(c, label, r.centerX(), r.centerY() + 8f * d, 22f * d, 0xFFFFFFFF.toInt(), Paint.Align.CENTER)
         } else {
-            txt(c, label, r.centerX(), r.centerY() - 2f * d, 22f * d, 0xFFFFFFFF.toInt(), Paint.Align.CENTER)
-            txt(c, sub, r.centerX(), r.centerY() + 17f * d, 12f * d, 0xFFB0BEC5.toInt(), Paint.Align.CENTER)
+            val th = r.height()
+            txt(c, label, r.centerX(), r.top + th * 0.52f, min(22f * d, th * 0.34f), 0xFFFFFFFF.toInt(), Paint.Align.CENTER) // m21a
+            txt(c, sub, r.centerX(), r.top + th * 0.84f, min(12f * d, th * 0.19f), 0xFFB0BEC5.toInt(), Paint.Align.CENTER)
         }
     }
 
@@ -347,7 +348,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
         fr(c, 0f, 0f, w, h, 0xCC000000.toInt())
         txt(c, "ВЫБЕРИ РЕЖИМ", w / 2f, h * 0.17f, 34f * d, 0xFFE53935.toInt(), Paint.Align.CENTER)
         val bw = min(w * 0.55f, 460f * d)
-        val bh = min(66f * d, h * 0.095f) // m18t
+        val bh = min(66f * d, h * 0.12f) // m21b
         val g = min(12f * d, h * 0.018f)
         var y = h * 0.23f
         val tt = arrayOf("СВОБОДНЫЙ", "ВОЛНЫ", "PVP", "ЗАХВАТ БАЗЫ", "ВЫЖИВАНИЕ") // m18u
