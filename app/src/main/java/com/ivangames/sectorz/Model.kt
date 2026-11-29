@@ -85,6 +85,9 @@ open class Ent(var x: Float, var y: Float) {
     var wanderT = 0f
     var wx = 0f
     var wy = 0f
+    var vx = 0f // m20c
+    var vy = 0f
+    var ta = 0f
 }
 
 class Player(x: Float, y: Float, val look: Look) : Ent(x, y) {

@@ -100,6 +100,8 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
     private var got = false
     private var lastNote = -1
     private var lastChat = -2
+    private var snapDt = 0.04f // m20d
+    private var lastSnapT = 0f
 
     fun start() {
         if (client) startClient() else startHost()
@@ -317,7 +319,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
         board = lines
         sendT += dt
         if (sendT >= 0.04f && peers.isNotEmpty()) {
-            sendT = 0f
+            sendT -= 0.04f; if (sendT > 0.04f) sendT = 0f // m20j
             broadcast()
         }
         if (peers.isEmpty()) g.evN = 0
@@ -495,11 +497,19 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
         e.atkT = at
         e.hurtT = if ((f and 4) != 0) 0.1f else 0f
         if (!own) {
-            e.angle = ang
+            e.ta = ang
             e.walk = wk
             e.moving = (f and 2) != 0
+            if (init) e.angle = ang
+            if (init || e.dead) { e.vx = 0f; e.vy = 0f }
+            else {
+                val ddx = x - e.wx
+                val ddy = y - e.wy
+                if (ddx * ddx + ddy * ddy > 14400f) { e.vx = 0f; e.vy = 0f; e.x = x; e.y = y }
+                else { e.vx = e.vx * 0.4f + ddx / snapDt * 0.6f; e.vy = e.vy * 0.4f + ddy / snapDt * 0.6f }
+            }
         }
-        e.wx = x
+        e.wx = x // m20e
         e.wy = y
         if (init) { e.x = x; e.y = y }
     }
@@ -520,6 +530,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
         val i = DataInputStream(ByteArrayInputStream(b))
         i.readByte()
         myId = i.readByte().toInt()
+        snapDt = (ctime - lastSnapT).coerceIn(0.02f, 0.25f); lastSnapT = ctime // m20f
         val seq = i.readByte().toInt()
         val note = i.readUTF()
         if (seq != lastNote) {
@@ -697,6 +708,14 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
         pr.send(bo.toByteArray())
     }
 
+    private fun smoothEnt(z: Ent, k: Float, dt: Float, age: Float) { // m20i
+        val tx = z.wx + z.vx * age
+        val ty = z.wy + z.vy * age
+        z.x += (tx - z.x) * k
+        z.y += (ty - z.y) * k
+        z.angle += normAng(z.ta - z.angle) * min(1f, dt * 16f)
+    }
+
     fun clientStep(dt: Float, jx: Float, jy: Float, atk: Boolean, ax: Float, ay: Float) {
         ctime += dt
         val pr = me ?: return
@@ -706,15 +725,17 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
             try { applySnap(b) } catch (e: Exception) { status = "Ошибка данных" }
         }
         if (got) {
-            val k = min(1f, dt * 14f)
-            for (z in g.zombies) { z.x += (z.wx - z.x) * k; z.y += (z.wy - z.y) * k }
-            for (z in g.dogs) { z.x += (z.wx - z.x) * k; z.y += (z.wy - z.y) * k }
-            for (z in g.bots) { z.x += (z.wx - z.x) * k; z.y += (z.wy - z.y) * k }
+            val k = min(1f, dt * 22f) // m20g
+            val age = min(0.15f, ctime - lastSnapT)
+            for (z in g.zombies) smoothEnt(z, k, dt, age)
+            for (z in g.dogs) smoothEnt(z, k, dt, age)
+            for (z in g.bots) smoothEnt(z, k, dt, age)
             val p = g.player
             val dist = hypot(p.wx - p.x, p.wy - p.y)
             var kk = 0f
             if (p.dead || dist > 150f || g.driving != null) kk = min(1f, dt * 14f) // m12h
             else if (!p.moving) kk = min(1f, dt * 4f)
+            else if (dist > 40f) kk = min(1f, dt * 3f) // m20h
             p.x += (p.wx - p.x) * kk
             p.y += (p.wy - p.y) * kk
         }
@@ -722,7 +743,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
         for (bl in g.bullets) { bl.x += bl.vx * dt; bl.y += bl.vy * dt }
         sendT += dt
         if (sendT >= 0.04f) {
-            sendT = 0f
+            sendT -= 0.04f; if (sendT > 0.04f) sendT = 0f // m20k
             sendInput(pr, jx, jy, atk, ax, ay)
         }
     }

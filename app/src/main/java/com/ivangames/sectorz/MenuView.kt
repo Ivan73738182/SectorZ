@@ -216,7 +216,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
     private fun hit(x: Float, y: Float): Int {
         if (screen == 4 || screen == 5) return if (backBtn.contains(x, y)) 10 else -1 // m15j
         if (screen == 3) {
-            val n5 = if (pendKind == 2) 5 else 4 // m18s
+            val n5 = if (pendKind == 2) 4 else 3 // m20a
             for (j in 0 until n5) if (mm[j].contains(x, y)) return 20 + (if (j == 3 && pendKind != 2) 4 else j)
             return if (backBtn.contains(x, y)) 10 else -1
         }
@@ -352,7 +352,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
         var y = h * 0.23f
         val tt = arrayOf("СВОБОДНЫЙ", "ВОЛНЫ", "PVP", "ЗАХВАТ БАЗЫ", "ВЫЖИВАНИЕ") // m18u
         val ss = arrayOf("город, боты-выжившие, зомби и собаки", "зомби идут волнами, союзников нет", "зона сужается, каждый сам за себя", "команды 2 на 2, держи точку в центре", "огромный лес: добыча, крафт, ночью зомби")
-        val n5 = if (pendKind == 2) 5 else 4
+        val n5 = if (pendKind == 2) 4 else 3 // m20b
         for (j in 0 until n5) {
             val i = if (j == 3 && pendKind != 2) 4 else j
             mm[j].set(w / 2f - bw / 2f, y, w / 2f + bw / 2f, y + bh)
