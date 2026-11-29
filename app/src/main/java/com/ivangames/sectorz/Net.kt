@@ -242,7 +242,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
                     val bi = DataInputStream(ByteArrayInputStream(b))
                     val type = bi.readByte().toInt()
                     if (type == 3) {
-                        pr.skin = bi.readByte().toInt().coerceIn(0, 7)
+                        pr.skin = bi.readByte().toInt().coerceIn(0, 11) // m22j
                         pr.name = bi.readUTF()
                         pr.hello = true
                     } else if (type == 1) {
@@ -555,7 +555,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
         val lines = ArrayList<String>()
         for (k in 0 until nh) {
             val id = i.readByte().toInt()
-            val sk = i.readByte().toInt().coerceIn(0, 7) // m13sk
+            val sk = i.readByte().toInt().coerceIn(0, 11) // m22k
             if (id == myId) {
                 val p = g.player
                 rEnt(i, p, false, true)

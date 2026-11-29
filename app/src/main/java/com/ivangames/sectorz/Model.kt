@@ -14,7 +14,7 @@ fun lerpF(a: Float, b: Float, t: Float): Float = a + (b - a) * t
 class Look(val skin: Int, val shirt: Int, val pants: Int, val hair: Int, val hat: Int, val hatColor: Int)
 
 object Looks {
-    val names = arrayOf("Рик", "Мия", "Макс", "Зоя", "Тим", "Ева", "Лёва", "Кира")
+    val names = arrayOf("Рик", "Мия", "Макс", "Зоя", "Тим", "Ева", "Лёва", "Кира", "Ниндзя", "Панк", "Ковбой", "Пилот")
     val players = arrayOf(
         Look(0xFFE0AC69.toInt(), 0xFF2F6DB5.toInt(), 0xFF3B3B4A.toInt(), 0xFF4A2F1B.toInt(), 1, 0xFFC0392B.toInt()),
         Look(0xFFF1C27D.toInt(), 0xFFB5302F.toInt(), 0xFF2B2B2B.toInt(), 0xFF1B1B1B.toInt(), 2, 0xFF5B2A86.toInt()),
@@ -23,7 +23,11 @@ object Looks {
         Look(0xFFF1C27D.toInt(), 0xFFF9A825.toInt(), 0xFF37474F.toInt(), 0xFFB5651D.toInt(), 0, 0xFF000000.toInt()),
         Look(0xFFFFDBAC.toInt(), 0xFF00897B.toInt(), 0xFF263238.toInt(), 0xFFB7410E.toInt(), 4, 0xFFFFFFFF.toInt()),
         Look(0xFF8D5524.toInt(), 0xFFD84315.toInt(), 0xFF1A237E.toInt(), 0xFF111111.toInt(), 2, 0xFF212121.toInt()),
-        Look(0xFFE0AC69.toInt(), 0xFF3949AB.toInt(), 0xFF4E342E.toInt(), 0xFF4A2F1B.toInt(), 1, 0xFF27AE60.toInt()) // m13s
+        Look(0xFFE0AC69.toInt(), 0xFF3949AB.toInt(), 0xFF4E342E.toInt(), 0xFF4A2F1B.toInt(), 1, 0xFF27AE60.toInt()), // m13s
+        Look(0xFFE0AC69.toInt(), 0xFF212121.toInt(), 0xFF141414.toInt(), 0xFF111111.toInt(), 5, 0xFF1B1B1B.toInt()), // m22d
+        Look(0xFFF1C27D.toInt(), 0xFFB71C1C.toInt(), 0xFF212121.toInt(), 0xFF111111.toInt(), 6, 0xFF00E5FF.toInt()),
+        Look(0xFFC68642.toInt(), 0xFF8D6E63.toInt(), 0xFF3E5B8C.toInt(), 0xFF4A2F1B.toInt(), 7, 0xFF8D6E3F.toInt()),
+        Look(0xFFFFDBAC.toInt(), 0xFFECEFF1.toInt(), 0xFF90A4AE.toInt(), 0xFF9E9E9E.toInt(), 8, 0xFFECEFF1.toInt())
     )
 
     fun random(r: kotlin.random.Random): Look {

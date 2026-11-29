@@ -101,6 +101,26 @@ object Sprites {
                 oval(c, 1.5f, -2.5f, 3f, 2f, 0x66FFFFFF)
             }
             4 -> box(c, 3f, -7f, 6f, 7f, look.hatColor)
+            5 -> { // m22i
+                oval(c, 0f, 0f, 7.8f, 7.8f, look.hatColor)
+                box(c, 3f, -7f, 5.5f, 7f, 0xFFD32F2F.toInt())
+                box(c, 5.5f, -3f, 7.4f, 3f, look.skin)
+            }
+            6 -> {
+                box(c, -5f, -2f, 7f, 2f, look.hatColor)
+                oval(c, 7f, 0f, 2.2f, 2.2f, look.hatColor)
+                box(c, -3f, -0.8f, 5f, 0.8f, 0x88FFFFFF.toInt())
+            }
+            7 -> {
+                oval(c, 0f, 0f, 11.5f, 11.5f, look.hatColor)
+                oval(c, 0f, 0f, 6.6f, 6.6f, 0xFF5D4037.toInt())
+                oval(c, 4.5f, 0f, 2f, 2f, 0xFFFFD54F.toInt())
+            }
+            8 -> {
+                oval(c, 0f, 0f, 8.8f, 8.8f, look.hatColor)
+                box(c, 3f, -5.5f, 7.8f, 5.5f, 0xFF1565C0.toInt())
+                oval(c, 5.2f, -2.5f, 1.6f, 1f, 0x99FFFFFF.toInt())
+            }
         }
         c.restore()
         p.colorFilter = null

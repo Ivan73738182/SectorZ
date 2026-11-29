@@ -15,7 +15,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
 
     private val d = resources.displayMetrics.density
     private val prefs = ctx.getSharedPreferences("sectorz", Context.MODE_PRIVATE)
-    private var skin = prefs.getInt("skin", 0).coerceIn(0, 7)
+    private var skin = prefs.getInt("skin", 0).coerceIn(0, 11) // m22e
     private var screen = 0
     private var pressed = -1
     private var time = 0f
@@ -27,7 +27,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
     private val rf = RectF()
     private val btn = Array(4) { RectF() } // m15g
     private val cards = Array(4) { RectF() }
-    private var skinPage = if (skin >= 4) 1 else 0 // m13s1
+    private var skinPage = skin / 4 // m22f
     private val pgBtn = RectF()
     private val backBtn = RectF()
     private val mp = Array(2) { RectF() }
@@ -103,8 +103,8 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
             txt(c, label, r.centerX(), r.centerY() + 8f * d, 22f * d, 0xFFFFFFFF.toInt(), Paint.Align.CENTER)
         } else {
             val th = r.height()
-            txt(c, label, r.centerX(), r.top + th * 0.52f, min(22f * d, th * 0.34f), 0xFFFFFFFF.toInt(), Paint.Align.CENTER) // m21a
-            txt(c, sub, r.centerX(), r.top + th * 0.84f, min(12f * d, th * 0.19f), 0xFFB0BEC5.toInt(), Paint.Align.CENTER)
+            txt(c, label, r.centerX(), r.top + th * 0.5f, min(22f * d, th * 0.42f), 0xFFFFFFFF.toInt(), Paint.Align.CENTER) // m22a
+            txt(c, sub, r.centerX(), r.top + th * 0.86f, min(12f * d, th * 0.22f), 0xFFB0BEC5.toInt(), Paint.Align.CENTER) // m22b
         }
     }
 
@@ -202,7 +202,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
         p.color = 0x99FFA000.toInt()
         c.drawRoundRect(rf, 12f * d, 12f * d, p)
         txt(c, "СКИНЫ", pgBtn.centerX(), pgBtn.centerY() - 2f * d, 11f * d, 0xFFFFFFFF.toInt(), Paint.Align.CENTER)
-        txt(c, (skinPage + 1).toString() + "/2", pgBtn.centerX(), pgBtn.centerY() + 14f * d, 12f * d, 0xFFFFCA28.toInt(), Paint.Align.CENTER)
+        txt(c, (skinPage + 1).toString() + "/3", pgBtn.centerX(), pgBtn.centerY() + 14f * d, 12f * d, 0xFFFFCA28.toInt(), Paint.Align.CENTER) // m22g
     }
 
     private fun drawSettings(c: Canvas, w: Float, h: Float) {
@@ -259,7 +259,7 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
         else if (id == 42) Cfg.nextFps(context)
         else if (id == 43) Cfg.nextKb(context) // m16r
         else if (id == 2) screen = 1
-        else if (id == 50) skinPage = 1 - skinPage
+        else if (id == 50) skinPage = (skinPage + 1) % 3 // m22h
         else if (id in 4..7) { skin = skinPage * 4 + (id - 4); save() }
         else if (id == 10) { screen = 0; if (!Online.inGame) Online.cancel() } // m15l
     }
@@ -347,8 +347,8 @@ class MenuView(ctx: Context, private val onPlay: (Int, Int) -> Unit) : View(ctx)
     private fun drawModes(c: Canvas, w: Float, h: Float) {
         fr(c, 0f, 0f, w, h, 0xCC000000.toInt())
         txt(c, "ВЫБЕРИ РЕЖИМ", w / 2f, h * 0.17f, 34f * d, 0xFFE53935.toInt(), Paint.Align.CENTER)
-        val bw = min(w * 0.55f, 460f * d)
-        val bh = min(66f * d, h * 0.12f) // m21b
+        val bw = min(w * 0.7f, 600f * d)
+        val bh = min(66f * d, h * 0.135f) // m22c
         val g = min(12f * d, h * 0.018f)
         var y = h * 0.23f
         val tt = arrayOf("СВОБОДНЫЙ", "ВОЛНЫ", "PVP", "ЗАХВАТ БАЗЫ", "ВЫЖИВАНИЕ") // m18u
