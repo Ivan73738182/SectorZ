@@ -1,0 +1,4 @@
+*.keystore
+*.jks
+*.b64
+*base64*.txt
