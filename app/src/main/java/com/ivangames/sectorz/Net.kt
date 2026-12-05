@@ -186,7 +186,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
                 HostPort.server?.let { try { it.close() } catch (e: Exception) { } }
                 var tries = 0
                 while (true) {
-                    try { ss.bind(InetSocketAddress(47800)); break }
+                    try { ss.bind(InetSocketAddress(47850)); break }
                     catch (e: java.net.BindException) {
                         tries++
                         if (tries > 20 || !running) throw e
@@ -471,7 +471,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
                 val pr: NetPeer // m15f
                 if (online) pr = Online.guestPeer() else {
                     val s = Socket()
-                    s.connect(InetSocketAddress(ip, 47800), 5000)
+                    s.connect(InetSocketAddress(ip, 47850), 5000)
                     s.tcpNoDelay = true
                     pr = NetPeer(s)
                 }
