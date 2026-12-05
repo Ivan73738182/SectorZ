@@ -57,6 +57,11 @@ class NetPeer(inS: InputStream, outS: OutputStream, private val closer: () -> Un
     }
 }
 
+/** Сокет хоста, общий для всех экземпляров: новый хост закрывает старый. */
+object HostPort {
+    @Volatile var server: java.net.ServerSocket? = null
+}
+
 object Discovery {
     fun listen(onFound: (String) -> Unit): Thread {
         val t = Thread {
@@ -110,6 +115,7 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
     fun stop() {
         running = false
         try { server?.close() } catch (e: Exception) { }
+        if (HostPort.server === server) HostPort.server = null
         for (p in peers) p.close()
         me?.close()
         if (online) Online.leave() // m15d
@@ -176,7 +182,18 @@ class NetSync(private val g: GameView, val client: Boolean, private val ip: Stri
             try {
                 val ss = ServerSocket()
                 ss.reuseAddress = true
-                ss.bind(InetSocketAddress(47800))
+                // закрываем сокет прошлого хоста и ждём, пока порт освободится
+                HostPort.server?.let { try { it.close() } catch (e: Exception) { } }
+                var tries = 0
+                while (true) {
+                    try { ss.bind(InetSocketAddress(47800)); break }
+                    catch (e: java.net.BindException) {
+                        tries++
+                        if (tries > 20 || !running) throw e
+                        Thread.sleep(250)
+                    }
+                }
+                HostPort.server = ss
                 server = ss
                 while (running) {
                     val s = ss.accept()
